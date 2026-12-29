@@ -1,4 +1,3 @@
-
 import re
 
 def basic_ats_checks(resume_text: str, filename: str = "resume.pdf"):
@@ -6,23 +5,28 @@ def basic_ats_checks(resume_text: str, filename: str = "resume.pdf"):
 
     # filename hygiene (spaces can be messy)
     if re.search(r"\s", filename):
-        checks.append(("Filename", "Use hyphens/underscores instead of spaces in the filename (e.g., Daanish-Shaikh-Resume.pdf)."))
+        checks.append(("Filename", "Replace spaces with hyphens or underscores so the filename is easy to share."))
 
     # contact info (very naive checks)
     if not re.search(r"\b[\w\.-]+@[\w\.-]+\.[A-Za-z]{2,}\b", resume_text):
-        checks.append(("Contact Info", "Add a professional email address."))
+        checks.append(("Contact Info", "Check that your email address appears as selectable text."))
     if not re.search(r"linkedin\.com/in/", resume_text, re.I):
-        checks.append(("LinkedIn", "Include your LinkedIn profile URL in the header."))
+        checks.append(("LinkedIn", "If you use LinkedIn, include your public profile URL in the header."))
 
     # length heuristic (rough approximation)
     words = len(resume_text.split())
     if words > 900:
-        checks.append(("Length", "Try to keep it to one page for internships (brief bullets with impact & metrics)."))
+        checks.append(("Length", "This résumé exceeds 900 words. Trim repeated duties and prioritize relevant outcomes."))
 
-    # required sections
-    must_sections = ["education", "skills", "projects", "experience"]
-    for sec in must_sections:
-        if re.search(rf"\b{sec}\b", resume_text, re.I) is None:
-            checks.append(("Sections", f"Consider adding a '{sec.title()}' section."))
+    sections = {
+        "Education": r"education|academic background|qualifications",
+        "Skills": r"skills|competencies|technical expertise",
+        "Projects": r"projects?|portfolio",
+        "Experience": r"experience|employment|work history|career history",
+    }
+    missing = [name for name, pattern in sections.items()
+               if not re.search(rf"\b(?:{pattern})\b", resume_text, re.I)]
+    if missing:
+        checks.append(("Sections", "Check for clear headings where relevant. We couldn’t find " + ", ".join(missing) + "."))
 
     return checks

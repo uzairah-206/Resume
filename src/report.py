@@ -1,22 +1,23 @@
-def build_report(match_score: float, gaps: list[str], issues: list[tuple[str,str]]) -> str:
-    lines = []
-    lines.append("AI Resume Analyzer Report")
-    lines.append("=" * 28)
-    lines.append("")
-    lines.append(f"Match Score: {round(match_score*100, 1)} / 100")
-    lines.append("")
-    lines.append("Missing / Underused Keywords:")
-    if gaps:
-        lines.append("  " + ", ".join(gaps))
-    else:
-        lines.append("  None detected.")
-    lines.append("")
-    lines.append("ATS & Hygiene Checks:")
-    if issues:
-        for k, v in issues:
-            lines.append(f"  - {k}: {v}")
-    else:
-        lines.append("  No obvious issues detected.")
-    lines.append("")
-    lines.append("Notes: This score is a heuristic using sentence-transformer embeddings and cosine similarity. Tailor truthfully.")
+from src.rewrite import suggested_edits
+
+
+def build_report(match_score: float, gaps: list[str], issues: list[tuple[str, str]], matched=None, words=None) -> str:
+    lines = [
+        "AI Resume Analyzer Report",
+        "=" * 28,
+        f"Match Score: {match_score * 100:.1f} / 100",
+        "The score estimates how closely the meaning of both texts aligns.",
+        "",
+    ]
+    if words is not None:
+        lines.extend([f"Résumé words: {words:,}", f"Job terms found: {len(matched)} of {len(matched) + len(gaps)}", ""])
+    if matched is not None:
+        lines.extend(["Found in both texts", ", ".join(matched) or "No shared terms identified.", ""])
+    lines.extend(["Job terms to review", ", ".join(gaps) or "No missing terms detected.", "",
+                  "ATS & formatting checks"])
+    lines.extend(f"- {label}: {detail}" for label, detail in issues)
+    if not issues:
+        lines.append("No obvious issues detected.")
+    lines.extend(["", "Suggested edits"])
+    lines.extend(f"- {tip}" for tip in suggested_edits(matched or [], gaps, issues))
     return "\n".join(lines)

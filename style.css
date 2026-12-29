@@ -1,35 +1,260 @@
-/* ---- Custom page styling ---- */
-body {
-    background: radial-gradient(circle at top left, #0D1117, #0A0F14);
-    color: #E6EDF3;
+[data-testid="stHeader"] { display: none; }
+[data-testid="stMainBlockContainer"] {
+    max-width: 1080px;
+    padding: 0 32px 4rem;
 }
-
-/* Main title */
-h1, h2, h3 {
+.stApp {
+    background: linear-gradient(#0b2234 0 352px, #f2f7f8 352px);
+    background-attachment: local;
+    font-family: "Segoe UI", sans-serif;
+}
+.st-key-navbar {
+    padding: 16px 0;
+    color: white;
+    border-bottom: 1px solid #ffffff20;
+}
+.st-key-navbar button { color: #e3f4f4; font-weight: 600; }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    letter-spacing: -.9px;
+    font-weight: 750;
+}
+.logo {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(145deg,#3ce0c2,#00a894);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+}
+.logo::before {
+    content: "";
+    width: 15px;
+    height: 19px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(white 0 3px,#10bda5 3px 5px) center / 9px 12px no-repeat white;
+    box-shadow: -4px 3px #ffffff75;
+    transform: rotate(10deg);
+}
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 183px;
+    color: white;
+}
+.stApp .intro h1 {
+    margin: 0;
+    font-size: clamp(34px, 4.5vw, 57px);
+    color: white;
+    letter-spacing: -.05em;
+    font-weight: 750;
+    padding: 0;
+}
+.intro h1 span { color: #56ead2; }
+.stApp .intro p { color: #c6dbe6; font-size: 18px; margin: 12px 0 0; max-width: 560px; }
+.art {
+    width: 300px;
+    height: 180px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse, #1da9ac42, transparent 70%),
+                radial-gradient(#80f9ef40 1px, transparent 1.6px) center / 17px 17px;
+    mask-image: linear-gradient(90deg,transparent,black 22% 78%,transparent);
+}
+.paper {
+    width: 98px;
+    height: 121px;
+    background: linear-gradient(130deg, white, #c4e8ef);
+    box-shadow: -13px 6px #50e6ca, -24px 13px #168082;
+    border-radius: 10px;
+    transform: rotate(12deg);
+    padding: 18px 14px;
+}
+.paper::before {
+    display: block;
+    content: "";
+    height: 24px;
+    background: linear-gradient(#367585 0 5px,transparent 5px 10px,#9dc7d2 10px 14px,transparent 14px)
+                right center / 37px 18px no-repeat,
+                radial-gradient(circle at 12px 12px,#36cdb8 11px,transparent 12px);
+}
+.paper i {
+    display: block;
+    margin-top: 13px;
+    height: 47px;
+    background: repeating-linear-gradient(#93bbc9 0 4px,transparent 4px 11px);
+}
+.art span {
+    position: absolute;
+    left: 53%;
+    top: 46%;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    background: #09ad98;
+    box-shadow: 0 6px 14px #07395a44;
+    font: bold 44px/1 "Material Symbols Rounded";
+    padding: 6px;
+}
+.art span::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 44px;
+    border-radius: 10px;
+    background: #fff;
+    transform: rotate(-44deg);
+    right: -13px;
+    bottom: -34px;
+}
+.st-key-resume, .st-key-description, .st-key-results {
+    background: #fff;
+    border: 1px solid #dfe6f2;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #123d4f10;
+    padding: 26px;
+}
+.st-key-resume h2, .st-key-description h2 {
+    font: 650 21px "Segoe UI", sans-serif;
+    letter-spacing: -.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+}
+h2 [aria-hidden="true"], .features span {
+    font: 23px/1 "Material Symbols Rounded";
+    color: #007b70;
+    padding: 10px;
+    border-radius: 12px;
+    background: #e0f8f3;
+}
+.st-key-resume [data-testid="stFileUploaderDropzone"] {
+    height: 254px;
+    background: #f5fcfb;
+    border: 2px dashed #83cdc3;
+    border-radius: 14px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.st-key-resume [data-testid="stFileUploaderDropzone"]::before {
+    content: "cloud_upload";
+    font: 52px/1 "Material Symbols Rounded";
+    color: #00a18e;
+}
+.st-key-resume [data-testid="stFileUploaderDropzone"]::after {
+    content: "Drag and drop your PDF here";
+    font-weight: 600;
+    order: 1;
+}
+[data-testid="stFileUploaderDropzone"] > span { order: 3; }
+.st-key-resume [data-testid="stFileUploaderDropzoneInstructions"] {
+    order: 2;
+    margin: 0 auto;
+    flex: none;
+}
+[data-testid="stFileUploaderDropzone"]:has([data-testid="stFileChip"])::after {
+    content: "Drop a PDF here to replace it";
+    font-size: 14px;
+}
+[data-testid="stFileUploaderDropzone"] button:has(p) {
+    color: #006c63;
+    background: white;
+    border: 1px solid #86ccc2;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 8px 22px;
+}
+.st-key-description [data-testid="stTextAreaRootElement"] { background: white; border-radius: 12px; }
+.st-key-description textarea { padding: 15px; font-size: 16px; }
+.st-key-description button { color: #00786d; }
+.st-key-description [data-testid="stCaptionContainer"] { text-align: right; }
+.st-key-action { max-width: 344px; margin: 14px auto 0; }
+.st-key-action button {
+    background: linear-gradient(110deg, #008b7b, #006b64);
+    border-radius: 13px;
+    box-shadow: 0 6px 14px #00847636;
+    min-height: 56px;
+    font-weight: 600;
+}
+.st-key-action button:hover { filter: brightness(.93); }
+.st-key-action button p { font-size: 18px; }
+.features {
+    margin-top: 34px;
+    border-top: 1px solid #dbe3f0;
+    padding: 30px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    color: #53647e;
+    font-size: 14px;
+}
+.features div { display: grid; grid-template-columns: auto 1fr; }
+.features span {
+    grid-row: span 2;
+    align-self: start;
+    margin: 2px 13px 2px 0;
+    background: #def6f2;
+}
+.features div:nth-child(2) span { color: #7845db; background: #eee6ff; }
+.features div:last-child span { color: #008774; background: #d8f6f0; }
+.features strong { display: block; color: #172745; font-size: 16px; }
+.st-key-results { margin: 14px auto 20px; }
+.st-key-results .stDownloadButton button { color: #006e64; background: #edf9f6; border-color: #bde5df; }
+.st-key-results h3 { font-size: 24px; padding: 0; letter-spacing: -.5px; }
+.summary {
+    display: grid;
+    grid-template-columns: auto 2fr 1fr 1fr;
+    align-items: center;
+    gap: 24px;
+    border-radius: 16px;
+    padding: 24px;
+    background: #0d2c3e;
+    color: #cce3eb;
+    margin-bottom: 8px;
+}
+.summary strong { display: block; font-size: 24px; color: white; }
+.stApp .summary p { margin: 3px 0 0; color: #cce3eb; font-size: 15px; }
+.dial {
+    display: grid;
+    place-content: center;
     text-align: center;
-    color: #00BFFF;
-    margin-bottom: 10px;
+    border-radius: 50%;
+    width: 120px;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side,#0d2c3e 83%,transparent 85%),
+                conic-gradient(#50e6ca var(--fill),#264c60 0);
 }
-
-/* File uploader and button */
-button[kind="primary"] {
-    background-color: #00BFFF !important;
-    color: white !important;
-    border-radius: 8px !important;
-    font-weight: 600 !important;
+.dial strong { font-size: 29px; line-height: 1.2; }
+.edit { border-left: 3px solid #16b8a3; padding: 10px 15px; background: #f2faf9; }
+.keyword {
+    display: inline-block;
+    background: #e0f8f3;
+    color: #006359;
+    padding: 4px 10px;
+    margin: 3px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
-
-/* Card containers */
-div.stCard {
-    background-color: #161B22;
-    padding: 1.5rem;
-    border-radius: 15px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    margin-top: 1rem;
-    animation: fadein .4s ease-in;
-}
-
-@keyframes fadein {
-  from {opacity: 0; transform: translateY(10px);}
-  to {opacity: 1; transform: translateY(0);}
+.gap { background: #fff1df; color: #8a470c; }
+@media (max-width: 800px) {
+    .summary { grid-template-columns: auto 1fr; padding: 16px; gap: 14px; font-size: 13px; }
+    .summary strong { font-size: 20px; }
+    .dial { width: 96px; }
+    .art { display: none; }
+    [data-testid="stMainBlockContainer"] { padding-inline: 16px; }
+    .st-key-resume, .st-key-description, .st-key-results { padding: 16px; }
+    .intro { min-height: 0; margin: 14px auto; }
+    .stApp .intro p { font-size: 16px; }
+    .features { flex-direction: column; }
+    .brand { font-size: 19px; gap: 8px; }
+    .st-key-resume [data-testid="stFileUploaderDropzone"] { height: 204px; }
 }

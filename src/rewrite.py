@@ -1,12 +1,18 @@
-
-import os
-from typing import List
-
-def suggest_bullets(role_title: str, jd_text: str, existing_bullets: List[str], missing_keywords: List[str]) -> List[str]:
-    """Offline, templated suggestions to inspire bullet rewrites without fabricating content."""
+def suggested_edits(matched: list[str], missing: list[str], issues: list[tuple[str, str]]) -> list[str]:
     tips = []
-    for kw in missing_keywords[:8]:
-        tips.append(f"Highlight impact with '{kw}': Achieved X% improvement by applying {kw} to [project/task].")
-    if not tips:
-        tips.append("Quantify results (%, time saved, errors reduced) and lead with strong verbs (Built, Optimized, Deployed).")
+    for label, detail in issues:
+        if label == "Contact Info":
+            tips.append(detail)
+    if matched:
+        skill = matched[0]
+        tips.append(f"Give {skill} a concrete example. Try “Used {skill} to [action], which led to [verified outcome].”")
+    if missing:
+        terms = ", ".join(missing[:3])
+        tips.append(f"Review {terms} against the job requirements. Add a term only if you can describe how you used it.")
+    if not matched or not missing:
+        tips.append("Choose one responsibility and describe what changed. Use a measured result, a time saving or the number of people served.")
     return tips
+
+
+def suggest_bullets(role_title, jd_text, existing_bullets, missing_keywords):
+    return suggested_edits([], missing_keywords, [])

@@ -127,10 +127,5 @@ A Streamlit web app that analyzes resumes against job descriptions using AI-base
 ---
 
 ## ⚙️ Run Locally
-```bash
-git clone https://github.com/daanish0786/ai-resume-analyzer.git
-cd ai-resume-analyzer
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
